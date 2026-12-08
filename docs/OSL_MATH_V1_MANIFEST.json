@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "profile": "osl-math-v1",
+  "source_commit": "26cae626cab4c5012fc16ee8bcc0b2042040813a",
+  "event_schema": 1,
+  "files": [
+    {
+      "path": "lab/registro_matematico.py",
+      "sha256": "7b4ebfd32d4edb277b4f793a34cac052f9521921c78993dc13ed93e5d8887796",
+      "git_blob_sha1": "862a171b5e305f78bdc6dce18c2f3de3ee799669"
+    },
+    {
+      "path": "herramientas/registro_osl_math.py",
+      "sha256": "f52bfa39284e202cce73dd8e443833a81827c343b7372913bcc07e05773f8f93",
+      "git_blob_sha1": "a6fe93910b31892cd73b51232fa8c2811571332e"
+    },
+    {
+      "path": "lab/biblioteca_matematica.py",
+      "sha256": "d63ebc4188866d79a52ab3f1fe2f0940e69451ffb88f84d33ae93c09b5c0c8e0",
+      "git_blob_sha1": "6179868ce482f3b333a5c920c94b7e959084b2ce"
+    },
+    {
+      "path": "lab/descubrimientos.py",
+      "sha256": "0e5dc8c5e198535f067ebb39ebbdc1329ac5ba197e5341dfcf8eb85bffe6a97f",
+      "git_blob_sha1": "a6693e6e1eaf3d144d89bd017d4954b12176f8c2"
+    },
+    {
+      "path": "lab/certificados_discretos.py",
+      "sha256": "abe1d2924b1f0f2910c7dc7a7567b3cf500dbb321a6baaf29840e9481097d974",
+      "git_blob_sha1": "26fb31705cdf6dc90e7d214e18d8f5ce372292c5"
+    },
+    {
+      "path": "lab/certificados_historicos.py",
+      "sha256": "0f0b1b2f187da3294bbd4874cc0a8c4f64b3687727608070fa72d2e260a5a7dd",
+      "git_blob_sha1": "4f3d0340120a9fef1972c5d51bbd998af023210b"
+    },
+    {
+      "path": "lab/adaptador_erdos.py",
+      "sha256": "e97c110a374d7fa486627495e7fe18a155d1ba226aaedb1053e826e54d0cd2bf",
+      "git_blob_sha1": "502dea718c7bd1f7557fb955f67c522a0aad4d44"
+    },
+    {
+      "path": "lab/adaptador_packing.py",
+      "sha256": "49bda96f7184e48e91ab301ce476e8e31f64e511af463b67a00c0aa48cdb6893",
+      "git_blob_sha1": "5df9ce462becaf77d4a90fbb0c28ba4335021764"
+    },
+    {
+      "path": "lab/adaptador_ntt.py",
+      "sha256": "714008dd25a40d8fd20c5ef4c2b312a9a36a0ecf5132978f4319c17f9a0373e4",
+      "git_blob_sha1": "28a90ce8b607e91983f300c4d2c7a461d433a722"
+    },
+    {
+      "path": "lab/adaptador_q.py",
+      "sha256": "6e1470fca8be651c20a6700c3afed36923d7feb46e1023b47cd54ac506203908",
+      "git_blob_sha1": "1ae9345bcffc02e6e93eb9a2bade41813a6e0504"
+    },
+    {
+      "path": "lab/adaptador_lean.py",
+      "sha256": "2509e68d8fababd8e9be29efb124cb42b7f57020ab5d0cf83349cdec90dbf18d",
+      "git_blob_sha1": "82f1f2cadb08d691a297b62c3a93e1cd495db7c0"
+    },
+    {
+      "path": "lab/importadores_matematicos.py",
+      "sha256": "010f0171bfddf056a735f2f85ec16890062915576f887965b6caef8e6cc0aaa1",
+      "git_blob_sha1": "e7fa662058b677c4c02ac0398d7b85bb1071f988"
+    }
+  ]
+}
