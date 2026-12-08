@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "id": "F05-EQUIVALENCIA",
+  "repository": "MiltonREB/lab-hipotesis",
+  "commit": "36e381a0fa2bdae6059bb8e020060d7ac1169a1f",
+  "run_id": 47982685829,
+  "job_id": 147195519051,
+  "artifact_id": 16133836084,
+  "artifact_bytes": 4893,
+  "artifact_sha256": "6bb2cf665fd6c7d6c80c3c260563a134e575361cbcf1f93324024bfc49d2f42e",
+  "source_blob_sha1": "3f9a6148e530e8bdd81a7ecadc437bad1630cf8f",
+  "source_sha256": "1cda11534ddc6f671f3d8a0ffa86cd934a7e084a0cc582f5a8140399f332e3ae",
+  "original_sha256": "f32c57741ed7cfa08fb7e9dd2774fd5dce511c867b7f33cd24d1798a71f07343",
+  "lean_version": "4.34.1",
+  "lean_commit": "5045d0056413266e57c625dcd7c365b10e377c52",
+  "theorems": 19,
+  "targets": {
+    "p04_equivalence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "p04_height_bridge": [
+      "propext",
+      "Quot.sound"
+    ],
+    "least_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "minimaxHeight_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "p04_constructed_height": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "bounded_iff_finite_walk": [
+      "propext",
+      "Quot.sound"
+    ],
+    "minimaxHeight_attained_walk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "files": {
+    "OSLMath.lean": "1cda11534ddc6f671f3d8a0ffa86cd934a7e084a0cc582f5a8140399f332e3ae",
+    "lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+    "lakefile.toml": "b3937f35653340e4c4bcba52a40c866f707cd24f15e726725e74eeef72a7f34b",
+    "lake-manifest.json": "e5d106d8d91adabf30ba331864b821411cc1630b91d664c8bcb541bcde95bcaf",
+    "lean-version.txt": "355a9a028f81641782d75d6e6b58dec70f29d2f61238a9e271690259d9bf5680",
+    "replay.log": "61c4557715983ed2e94c28b2012ff2d4cd113ef7f46c0772b4026a3695516ac2"
+  },
+  "scope": "Equivalencia en semantica de alcanzabilidad no dirigida y minimo alcanzado; altura minima por recorridos finitos con repeticion permitida.",
+  "limitations": [
+    "No se formaliza eliminacion de ciclos ni la derivacion del minimo global a partir de finitud.",
+    "No se ha realizado replay Nanoda.",
+    "No se demuestra que A,B,C sean verdaderas en todo grafo ni originalidad cientifica."
+  ]
+}
