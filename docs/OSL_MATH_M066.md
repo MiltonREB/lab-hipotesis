@@ -48,3 +48,24 @@ integración LLM, servicio multiusuario y autenticación.
 No confundir un candidato local reproducible con cierre científico,
 producto comercial terminado o publicación revisada por pares.
 Perfil v1, main y motores originales intactos.
+
+## Corrección de puertas RC1
+Run dedicado 48070095366: FAIL, aunque inventario y descarga del ZIP
+superaron los controles iniciales. La primera consulta falló con
+ModuleNotFoundError: numpy, dependencia declarada en pyproject.toml.
+Commit 9d8663b1822da465a79dc4af431dbf12ef7e4b22 instala el proyecto
+antes de reproducir; no altera el código de investigación.
+
+Run convencional 48070095214: las suites ordinarias de Python 3.10
+y 3.12 aprobaron 458/458 cada una. La segunda ejecución bajo trace
+tuvo 1 error en cada entorno; las cifras 90.7% y 91.0% no se aceptan.
+El script de cobertura no imprime el traceback de esa segunda suite.
+Se identificó un conflicto probable: la demostración previa regenera
+resultados/INFORME_CONSOLIDADO.md, que está incluido en el inventario
+congelado. No se presenta esta hipótesis como diagnóstico confirmado.
+Commit e0f7fac6432d9583af63a7ffd1681574ca994530 usa git archive HEAD
+como fixture aislado en el test de inventario y verifica además que una
+mutación de un archivo congelado se rechaza. La auditoría dedicada
+sigue comprobando el checkout real, los 153 archivos y las 5 adiciones.
+No se cambia el umbral 80%, no se omiten pruebas ni se cambia la base.
+Ambos controles deben aprobar en el mismo commit final.
