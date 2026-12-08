@@ -19,6 +19,7 @@ jobs:
           lake-package-directory: formal/osl_math
           build: true
           use-mathlib-cache: false
+          use-github-cache: false
       - name: Replay and check actual axioms
         working-directory: formal/osl_math
         shell: bash
@@ -42,7 +43,7 @@ jobs:
                   assert f"'OSLMath.{target}' does not depend on any axioms" in log, log
           print("P04_KERNEL_AND_AXIOMS_PASS")
           PY
-          sha256sum OSLMath.lean lean-toolchain lakefile.toml lean-version.txt replay.log > SHA256SUMS
+          sha256sum OSLMath.lean lean-toolchain lakefile.toml lake-manifest.json lean-version.txt replay.log > SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -51,6 +52,7 @@ jobs:
             formal/osl_math/OSLMath.lean
             formal/osl_math/lean-toolchain
             formal/osl_math/lakefile.toml
+            formal/osl_math/lake-manifest.json
             formal/osl_math/lean-version.txt
             formal/osl_math/replay.log
             formal/osl_math/SHA256SUMS
