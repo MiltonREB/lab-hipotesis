@@ -1,0 +1,938 @@
+{
+  "schema": 1,
+  "profile": "osl-math-rc1",
+  "source_commit": "2560fd78ba7c6d3abab2b33b66a6b6d376dbcb9b",
+  "scope": "Complete tracked source tree at candidate baseline; audit files added separately.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 240,
+      "git_blob_sha1": "ce4359efc4c49170d6ced8ec5c71b7ae00ef788d",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 1467,
+      "git_blob_sha1": "53a7b56d41d138a20946aa56083ed3a8917fdb92",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/osl-math-formal.yml",
+      "bytes": 2429,
+      "git_blob_sha1": "6af81f263aa1c265fcf150cb1cb531e121f76048",
+      "mode": "100644"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 172,
+      "git_blob_sha1": "1c0d4e9924be0c8271860b7c6960f6a60eea3785",
+      "mode": "100644"
+    },
+    {
+      "path": "CHANGELOG_METODOLOGICO.md",
+      "bytes": 11512,
+      "git_blob_sha1": "caf0a7da972c1ee54cabaad04d75b497ad0a7274",
+      "mode": "100644"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 3247,
+      "git_blob_sha1": "f0a49f5e02f68ce9a323a27d7b81658c72084432",
+      "mode": "100644"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 2746,
+      "git_blob_sha1": "4a4d314e23f7056c67ab2374076fad379172d5a8",
+      "mode": "100644"
+    },
+    {
+      "path": "datos/bibliografia/m052_revision.json",
+      "bytes": 3231,
+      "git_blob_sha1": "45a95c62f84df35c79d7b3f70aed46dc74d86a47",
+      "mode": "100644"
+    },
+    {
+      "path": "datos/formal/f0511n_referencia.json",
+      "bytes": 2085,
+      "git_blob_sha1": "c48d7c1bbade684ba4e2580f7717424473313e16",
+      "mode": "100644"
+    },
+    {
+      "path": "datos/formal/p04_certificado.json",
+      "bytes": 2287,
+      "git_blob_sha1": "139e44e12feef887206ed394ade3672b40cbb514",
+      "mode": "100644"
+    },
+    {
+      "path": "datos/generar_datos.py",
+      "bytes": 6838,
+      "git_blob_sha1": "d73223fb545040e3b1a84831973ca9bf560d5aa8",
+      "mode": "100644"
+    },
+    {
+      "path": "datos/manifiesto.json",
+      "bytes": 6977,
+      "git_blob_sha1": "6bbdbf88e4ea083e4042373d514555606b984654",
+      "mode": "100644"
+    },
+    {
+      "path": "datos/pendulo_amplitud_pequena_v1.csv",
+      "bytes": 4274,
+      "git_blob_sha1": "eab33ca3255a3a929dde62e3fa2377cf0e0a5cb3",
+      "mode": "100644"
+    },
+    {
+      "path": "datos/pendulo_holdout_v1.csv",
+      "bytes": 4662,
+      "git_blob_sha1": "e22e7a33927b53823fcbbf37435d52116e869f22",
+      "mode": "100644"
+    },
+    {
+      "path": "datos/pendulo_v1.csv",
+      "bytes": 13901,
+      "git_blob_sha1": "6c3dd653f0ee6a96f675834893bf7a83037990c8",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M01.md",
+      "bytes": 1931,
+      "git_blob_sha1": "5f1cbf1d20a3bd41ca129fb01bb83d511b2fee87",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M02.md",
+      "bytes": 2107,
+      "git_blob_sha1": "429ddcb65c42975d2b60a11c0404c1d63e50d358",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M03.md",
+      "bytes": 2151,
+      "git_blob_sha1": "ca4f3d9ea1693d96e5bc0f2654a68371c9df56e5",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M04.md",
+      "bytes": 2302,
+      "git_blob_sha1": "5024621888b8ec12dfc20fa3fac30f876634f452",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M042.md",
+      "bytes": 2012,
+      "git_blob_sha1": "cfd90c3bae59587b4211cb221114b23fe2046279",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M043.md",
+      "bytes": 1951,
+      "git_blob_sha1": "88fe2466ab2008672f1118ece6a1b1d60ddd3e73",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M044.md",
+      "bytes": 2499,
+      "git_blob_sha1": "9190b54427d5460a59280c808ee2531c75460525",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M045.md",
+      "bytes": 2522,
+      "git_blob_sha1": "fcfc02238c7dcb2bf6851b835eb4ac3334511b92",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M046.md",
+      "bytes": 2215,
+      "git_blob_sha1": "a4a95f75943b277493a05ad08c099abe56afd24e",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M047.md",
+      "bytes": 2736,
+      "git_blob_sha1": "0b6e5d69495df56f1fd7461cd6f2645110d36a84",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M048.md",
+      "bytes": 3619,
+      "git_blob_sha1": "8e0f1875c66c5dbe0eab30cd362425428cf8460c",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M049.md",
+      "bytes": 2644,
+      "git_blob_sha1": "3bcaa9ef92587e51690f359d47c24f95597a25bd",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M051.md",
+      "bytes": 2363,
+      "git_blob_sha1": "9da25b5523931d6225922a154d2dbbbc23c5d5ad",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M052.md",
+      "bytes": 1990,
+      "git_blob_sha1": "11ba55a66dc27ca20b1a3ec9d0dbd09a827541e8",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M053.md",
+      "bytes": 2220,
+      "git_blob_sha1": "ebbef6c1aec967177f9263747023c7cf6ff689c9",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M0531.md",
+      "bytes": 1344,
+      "git_blob_sha1": "873d714973b777f324f289d11f110d13219d9fd6",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M0532.md",
+      "bytes": 1956,
+      "git_blob_sha1": "ea6ae0645680ec16ef0ebb0e83f2a0e6fc3f7c30",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M0533.md",
+      "bytes": 1318,
+      "git_blob_sha1": "9e5ec0f441200cec86c18997e696252c5463903d",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M0534.md",
+      "bytes": 1867,
+      "git_blob_sha1": "e8bf1f7c5c1c1789ea90fe9c9e8b6fc52d9a215e",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M0536.md",
+      "bytes": 2431,
+      "git_blob_sha1": "efc2cff5745abd6b5705fc67339c88c6ba3410fe",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M061.md",
+      "bytes": 2377,
+      "git_blob_sha1": "b916ba52947736c18564cc20d38ad4d01e259563",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M062.md",
+      "bytes": 2242,
+      "git_blob_sha1": "44cf9cc16c27c01c6745405e8d438b7e92c1f2a9",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M063.md",
+      "bytes": 2495,
+      "git_blob_sha1": "5de1034fc004f25c4cedd2dce114b0f4f90279c1",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M064.md",
+      "bytes": 2006,
+      "git_blob_sha1": "e2cfd8ea1a00abdceef8453bcd793a3ccf835480",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_M065.md",
+      "bytes": 2182,
+      "git_blob_sha1": "ca44832f95a1c05fab150ec701f4fc16e3057e4f",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OSL_MATH_V1_MANIFEST.json",
+      "bytes": 2623,
+      "git_blob_sha1": "79bcd2eac308e9bc85b72a899a051bcef15350f9",
+      "mode": "100644"
+    },
+    {
+      "path": "formal/osl_math/lake-manifest.json",
+      "bytes": 149,
+      "git_blob_sha1": "78174a09275ab9df7266ab1bd3418767442b0534",
+      "mode": "100644"
+    },
+    {
+      "path": "formal/osl_math/lakefile.toml",
+      "bytes": 96,
+      "git_blob_sha1": "2af5132dc9f85489a3127622193c6d1837e32f7f",
+      "mode": "100644"
+    },
+    {
+      "path": "formal/osl_math/lean-toolchain",
+      "bytes": 25,
+      "git_blob_sha1": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5",
+      "mode": "100644"
+    },
+    {
+      "path": "formal/osl_math/OSLMath.lean",
+      "bytes": 13045,
+      "git_blob_sha1": "3f9a6148e530e8bdd81a7ecadc437bad1630cf8f",
+      "mode": "100644"
+    },
+    {
+      "path": "herramientas/asistente_osl_math.py",
+      "bytes": 680,
+      "git_blob_sha1": "d70555905d9571fb6d2fafd43a1ed5516bba8ef4",
+      "mode": "100644"
+    },
+    {
+      "path": "herramientas/auditar_f39_f40.py",
+      "bytes": 2672,
+      "git_blob_sha1": "f9097fa243547ee05a9e7876d82a62b1b846a26f",
+      "mode": "100644"
+    },
+    {
+      "path": "herramientas/catalogo_osl_math.py",
+      "bytes": 484,
+      "git_blob_sha1": "a4b4c81d927c989e268e395dc97e8469657863d3",
+      "mode": "100644"
+    },
+    {
+      "path": "herramientas/cobertura.py",
+      "bytes": 4804,
+      "git_blob_sha1": "ab5625e61902833b37b0a55555d1c95b294d6618",
+      "mode": "100644"
+    },
+    {
+      "path": "herramientas/panel_osl_math.py",
+      "bytes": 3796,
+      "git_blob_sha1": "260f14c456e12be2f9c0f3e68d0f9b951004a6ae",
+      "mode": "100644"
+    },
+    {
+      "path": "herramientas/prueba_adaptador.py",
+      "bytes": 2869,
+      "git_blob_sha1": "cf170398239a3a14cb93f834cf97881f90410ce4",
+      "mode": "100644"
+    },
+    {
+      "path": "herramientas/registro_osl_math.py",
+      "bytes": 1858,
+      "git_blob_sha1": "a6fe93910b31892cd73b51232fa8c2811571332e",
+      "mode": "100644"
+    },
+    {
+      "path": "herramientas/verificar_osl_math_v1.py",
+      "bytes": 1544,
+      "git_blob_sha1": "4ec753c6148778d56693610ec42eef1edf86b39f",
+      "mode": "100644"
+    },
+    {
+      "path": "herramientas/verificar_panel.py",
+      "bytes": 3451,
+      "git_blob_sha1": "d66f4ee60a45922bad0b88e9a665e6e6e0118a20",
+      "mode": "100644"
+    },
+    {
+      "path": "herramientas/verificar_preregistro.py",
+      "bytes": 4051,
+      "git_blob_sha1": "8fc31f636a84cf8478ab97081a17828996e9d6a9",
+      "mode": "100644"
+    },
+    {
+      "path": "hipotesis/__init__.py",
+      "bytes": 360,
+      "git_blob_sha1": "d600f112d2e34d681ae1f76e0b592331b2874b64",
+      "mode": "100644"
+    },
+    {
+      "path": "hipotesis/pendulo_amplitud.py",
+      "bytes": 7688,
+      "git_blob_sha1": "f9b9b05b8fc72bfcd90a1de704ac8b5a117b8ab6",
+      "mode": "100644"
+    },
+    {
+      "path": "hipotesis/pendulo_real.py",
+      "bytes": 8362,
+      "git_blob_sha1": "0fa4a08ec9f997bd91fc1158f6812b850282f3fd",
+      "mode": "100644"
+    },
+    {
+      "path": "hipotesis/pendulo_sobreajuste.py",
+      "bytes": 4334,
+      "git_blob_sha1": "64cc71c3ff275bdc4c8bd8c82bf225077ca05e07",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/__init__.py",
+      "bytes": 1137,
+      "git_blob_sha1": "5c48462ff85d323f9028af1084e9285a9ef3dfff",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/__main__.py",
+      "bytes": 162,
+      "git_blob_sha1": "79e9bb6a421a62fb34bd4ead89d681e4ece12e99",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/adaptador_erdos.py",
+      "bytes": 2889,
+      "git_blob_sha1": "502dea718c7bd1f7557fb955f67c522a0aad4d44",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/adaptador_lean.py",
+      "bytes": 5383,
+      "git_blob_sha1": "82f1f2cadb08d691a297b62c3a93e1cd495db7c0",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/adaptador_ntt.py",
+      "bytes": 3286,
+      "git_blob_sha1": "28a90ce8b607e91983f300c4d2c7a461d433a722",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/adaptador_packing.py",
+      "bytes": 3972,
+      "git_blob_sha1": "5df9ce462becaf77d4a90fbb0c28ba4335021764",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/adaptador_q.py",
+      "bytes": 5050,
+      "git_blob_sha1": "1ae9345bcffc02e6e93eb9a2bade41813a6e0504",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/adaptadores.py",
+      "bytes": 10385,
+      "git_blob_sha1": "fbd0295555bb9466447c7261ea344646c2687d6d",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/asistente_osl_math.py",
+      "bytes": 4593,
+      "git_blob_sha1": "8c4240eb4918c56b75fd6e01cadf307c3cfdddf4",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/biblioteca_matematica.py",
+      "bytes": 4427,
+      "git_blob_sha1": "6179868ce482f3b333a5c920c94b7e959084b2ce",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/catalogo.py",
+      "bytes": 22636,
+      "git_blob_sha1": "27a26607a220193fb9dc610c2d0b9a73a78b59a8",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/certificado_p04.py",
+      "bytes": 3715,
+      "git_blob_sha1": "5cbe5a5f2b11f1fe22976e80146f5e4bdda72387",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/certificados_discretos.py",
+      "bytes": 4132,
+      "git_blob_sha1": "26fb31705cdf6dc90e7d214e18d8f5ce372292c5",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/certificados_historicos.py",
+      "bytes": 2674,
+      "git_blob_sha1": "4f3d0340120a9fef1972c5d51bbd998af023210b",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/cli.py",
+      "bytes": 24334,
+      "git_blob_sha1": "2a6fa1c6a1f6c94c321b9bb59fd76844245212d7",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/consolidado.py",
+      "bytes": 9614,
+      "git_blob_sha1": "c05978bdf9c381568e5c0c7746bd0e4ae89b8b90",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/contrato.py",
+      "bytes": 14036,
+      "git_blob_sha1": "c286f86d4b509a7554a2c8d645c4b5c25b9625f0",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/datos.py",
+      "bytes": 16039,
+      "git_blob_sha1": "2aaf98aa30b8fce4a4e358253714b703b5a64a3b",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/descubrimientos.py",
+      "bytes": 2846,
+      "git_blob_sha1": "a6693e6e1eaf3d144d89bd017d4954b12176f8c2",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/evaluador.py",
+      "bytes": 28467,
+      "git_blob_sha1": "8ec2df52b702ef8fda8e5779c06c567a7509f14f",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/explorador_certificados.py",
+      "bytes": 7068,
+      "git_blob_sha1": "702ef19c782dbaa40e04a78bfb6483cdf3b1870a",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/graficos.py",
+      "bytes": 29187,
+      "git_blob_sha1": "9be3d4eab2f8dfcd74937de9448f90ce767c6221",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/grafo_osl_math.py",
+      "bytes": 6502,
+      "git_blob_sha1": "c220b40c5e0f4ba54800ad22189818a8eaa7e5ec",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/importadores_matematicos.py",
+      "bytes": 3873,
+      "git_blob_sha1": "e7fa662058b677c4c02ac0398d7b85bb1071f988",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/informe_osl_math.py",
+      "bytes": 6610,
+      "git_blob_sha1": "9d207499fe392f80b5431caba5ae7fd057490576",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/informe.py",
+      "bytes": 15192,
+      "git_blob_sha1": "466603761ed8d8fd78da9ee43fc39f14acf88fdd",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/ingesta.py",
+      "bytes": 8358,
+      "git_blob_sha1": "b288bc77636f8ed95a5533fccb8616d4afe58d8b",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/metricas.py",
+      "bytes": 9235,
+      "git_blob_sha1": "38d864387946275bb3687b64c6f4a86b71008af0",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/panel_osl_math.py",
+      "bytes": 7221,
+      "git_blob_sha1": "580e9eec794930bdd4d5a87fc217d2f6fcc7b98b",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/panel.py",
+      "bytes": 32369,
+      "git_blob_sha1": "11c59ecb58981e30bf401e3bf25cdd9c95782f40",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/preregistro.py",
+      "bytes": 12044,
+      "git_blob_sha1": "abe45d6065a0f0e6fe6384a20b5d131a6538507d",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/proposiciones_matematicas.py",
+      "bytes": 5002,
+      "git_blob_sha1": "5e0a5820c0b75f6195e95a344827aa071b41f41c",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/protocolo.py",
+      "bytes": 26774,
+      "git_blob_sha1": "1f7140eb847898bd20c3bf4878a50d00885f780b",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/registro_matematico.py",
+      "bytes": 7387,
+      "git_blob_sha1": "862a171b5e305f78bdc6dce18c2f3de3ee799669",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/registro.py",
+      "bytes": 10524,
+      "git_blob_sha1": "106b8700016948769f01ec84c7f492eb906856e4",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/revision_bibliografica.py",
+      "bytes": 2569,
+      "git_blob_sha1": "bfe93c730819536c8a94b6d18b2567228f1ff73e",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/veredicto.py",
+      "bytes": 8990,
+      "git_blob_sha1": "1a18d13addff91f3d0ea420911cee9a985637988",
+      "mode": "100644"
+    },
+    {
+      "path": "lab/viabilidad.py",
+      "bytes": 6998,
+      "git_blob_sha1": "1825eac56eced009bb711dd43c5793a4cc5129d3",
+      "mode": "100644"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "mode": "100644"
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 1198,
+      "git_blob_sha1": "0baba39be07cfad1237a8f81110c9c2d21eaa147",
+      "mode": "100644"
+    },
+    {
+      "path": "PROTOCOLO.md",
+      "bytes": 13026,
+      "git_blob_sha1": "c7bad839ef78e4e18d5febdfb995362a6200f8a0",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/__init__.py",
+      "bytes": 134,
+      "git_blob_sha1": "5ddbfa164639f4932945824a9d3d51e6145be15d",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/ayudas.py",
+      "bytes": 6538,
+      "git_blob_sha1": "823ef292b04b1ee1a1fff1a596752a6c528d4d44",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/fixtures/generar_fixture.py",
+      "bytes": 2086,
+      "git_blob_sha1": "f581f49d45a95da4ee2c9527de9ef871cda55576",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/fixtures/pendulo_medido_fixture.csv",
+      "bytes": 7004,
+      "git_blob_sha1": "74fe3ec229edd957e7e78526b0b20b41851c99c9",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_adaptador_erdos.py",
+      "bytes": 2662,
+      "git_blob_sha1": "fb698c58477def442ca9d84369cb4c758a976142",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_adaptador_lean.py",
+      "bytes": 3982,
+      "git_blob_sha1": "f023059d00466426c403d2b58d05414119347cc8",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_adaptador_ntt.py",
+      "bytes": 3512,
+      "git_blob_sha1": "019415ec3dcc43893003207bebf0f3ea8a741600",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_adaptador_packing.py",
+      "bytes": 3668,
+      "git_blob_sha1": "41b8093b83b5045f9b0504a1938a9f1af90e196e",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_adaptador_q.py",
+      "bytes": 4120,
+      "git_blob_sha1": "60ed5926626eb2bbcb2b5b5dc7501d6c931c24d9",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_adaptadores.py",
+      "bytes": 6569,
+      "git_blob_sha1": "4cab1292734bc5c4c742613968210b72da91715b",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_asistente_osl_math.py",
+      "bytes": 3583,
+      "git_blob_sha1": "b609d8c4da8d43b2d8dad86b444f022fc3598d5e",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_biblioteca_matematica.py",
+      "bytes": 2155,
+      "git_blob_sha1": "4c39ba5f3c3c969a1e128e8477578b89fa2b49e6",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_catalogo.py",
+      "bytes": 5517,
+      "git_blob_sha1": "ffe7716305cec25b25800684e590723addc39b41",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_certificado_p04.py",
+      "bytes": 1950,
+      "git_blob_sha1": "ddfeaf814d35b022d24f6624dd4d2828351fdae6",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_certificados_discretos.py",
+      "bytes": 3155,
+      "git_blob_sha1": "9d0a2190aa8d955cc716d2296ab48db02ae37022",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_certificados_historicos.py",
+      "bytes": 1989,
+      "git_blob_sha1": "3246252ca44c78be09eba7cda4251e3fce1d5051",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_cli.py",
+      "bytes": 8792,
+      "git_blob_sha1": "4334b4e9573cc7b621175ced0d54d64e4e6db757",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_consolidado.py",
+      "bytes": 4689,
+      "git_blob_sha1": "c811c00ffb86d83bbaff49ebedd9343520a34b3b",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_contrato.py",
+      "bytes": 5386,
+      "git_blob_sha1": "e2c708abfce617fd36247c58e6eb90be6acb6a2e",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_datos.py",
+      "bytes": 8850,
+      "git_blob_sha1": "1f78fe455d748d0aef2f67f56c41900192ab4145",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_descubrimientos.py",
+      "bytes": 1985,
+      "git_blob_sha1": "8f57f3ca3d5802e02695d8a36f4306a9c6841312",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_explorador_certificados.py",
+      "bytes": 4598,
+      "git_blob_sha1": "9741d9ba670b76caab525148554465313392cfb2",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_graficos.py",
+      "bytes": 8290,
+      "git_blob_sha1": "3f78abeaebc3609002694054897894df8ab96746",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_grafo_osl_math.py",
+      "bytes": 4083,
+      "git_blob_sha1": "e719b14b2aa0e1bf5042ccba718749884defde9a",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_importadores_matematicos.py",
+      "bytes": 3623,
+      "git_blob_sha1": "0aaa268a32a0bbafa697a1d2ad92e6f2d5ef4226",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_informe_osl_math.py",
+      "bytes": 4649,
+      "git_blob_sha1": "95a5aeb2b63fb4326576cbdf95fb67cee0ef846a",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_ingesta.py",
+      "bytes": 7872,
+      "git_blob_sha1": "e22729ebb6c6d6d6a4aa2620e485cb8172b995a4",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_integracion.py",
+      "bytes": 12565,
+      "git_blob_sha1": "8c0615d6c52c50b3a732fd5717908f45c8b8a355",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_metricas.py",
+      "bytes": 5182,
+      "git_blob_sha1": "7b6bf3d5b2e220591f4d0e6780d9a668bfbfe133",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_osl_math_v1.py",
+      "bytes": 2873,
+      "git_blob_sha1": "6a25b9ba148c74b997183344970d868ce7ceffdc",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_panel_osl_math.py",
+      "bytes": 3619,
+      "git_blob_sha1": "6ed03e16a4268e2acc7122596f3aad85f385e41f",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_pendulo_real.py",
+      "bytes": 5465,
+      "git_blob_sha1": "5314ef539d39bd9371cc13df2fce80033b0c6766",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_preregistro.py",
+      "bytes": 8722,
+      "git_blob_sha1": "ebcd6c2f6e6761d3114c833fe27397a0d14f89ed",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_proposiciones_matematicas.py",
+      "bytes": 2760,
+      "git_blob_sha1": "4c04fd3419cdaf20aea2764a0d79f7e085009ddf",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_protocolo.py",
+      "bytes": 14255,
+      "git_blob_sha1": "475f282d9a082250d75d5301ab928aeaf50354e5",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_registro_matematico.py",
+      "bytes": 5866,
+      "git_blob_sha1": "e9bfccb9054fc7a454fe0066aad6b9ffaa915594",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_registro.py",
+      "bytes": 5554,
+      "git_blob_sha1": "566d6b223db546d8061ccfeea8118f5df9984cb4",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_revision_bibliografica.py",
+      "bytes": 1909,
+      "git_blob_sha1": "21ae7afca00fe916e90bfa192e5aaad12329554f",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_veredicto.py",
+      "bytes": 6203,
+      "git_blob_sha1": "44bf35202ea4eaedff99d5dd3fa2df9361dedd1f",
+      "mode": "100644"
+    },
+    {
+      "path": "pruebas/test_viabilidad.py",
+      "bytes": 5804,
+      "git_blob_sha1": "2adc6de9afeb52aa6566e6f84c1ce0dd9cebaa7d",
+      "mode": "100644"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 992,
+      "git_blob_sha1": "215802343f36d7077ed8474efb52e7ada216b137",
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 20027,
+      "git_blob_sha1": "c3b066139d1ac03fb9ca23fcd35053ac537bdd65",
+      "mode": "100644"
+    },
+    {
+      "path": "resultados/INFORME_CONSOLIDADO.md",
+      "bytes": 2923,
+      "git_blob_sha1": "ca9edb23b6a731b6e747a0ef48b879f98f007181",
+      "mode": "100644"
+    },
+    {
+      "path": "resultados/pendulo_amplitud_20261124T194616Z/INFORME.md",
+      "bytes": 9496,
+      "git_blob_sha1": "e908ed5ac9e77fbbb494ce7599933f2455e2c739",
+      "mode": "100644"
+    },
+    {
+      "path": "resultados/pendulo_amplitud_20261124T194616Z/matriz.csv",
+      "bytes": 1618,
+      "git_blob_sha1": "012bdfa39b56feac5b813215138d5562fb6c1244",
+      "mode": "100644"
+    },
+    {
+      "path": "resultados/pendulo_amplitud_20261124T194616Z/predicciones.csv",
+      "bytes": 27314,
+      "git_blob_sha1": "ee12d75fc1289d9344eead7e3403bac705b45c30",
+      "mode": "100644"
+    },
+    {
+      "path": "resultados/pendulo_amplitud_20261124T194616Z/resumen.json",
+      "bytes": 24509,
+      "git_blob_sha1": "23f6cfe28abe9c5c06700fa7bd6bb4af8432079e",
+      "mode": "100644"
+    },
+    {
+      "path": "resultados/pendulo_polinomio_alto_20261124T194617Z/INFORME.md",
+      "bytes": 10543,
+      "git_blob_sha1": "63025a6025737ef544d1a8dfcbb37c543a3a808e",
+      "mode": "100644"
+    },
+    {
+      "path": "resultados/pendulo_polinomio_alto_20261124T194617Z/matriz.csv",
+      "bytes": 1710,
+      "git_blob_sha1": "21bfb0998eec89422b4b651f440319fc54862433",
+      "mode": "100644"
+    },
+    {
+      "path": "resultados/pendulo_polinomio_alto_20261124T194617Z/predicciones.csv",
+      "bytes": 8355,
+      "git_blob_sha1": "2e6a6960991a9b63d00893b7a14a63cab1001185",
+      "mode": "100644"
+    },
+    {
+      "path": "resultados/pendulo_polinomio_alto_20261124T194617Z/resumen.json",
+      "bytes": 27905,
+      "git_blob_sha1": "791c00bbda89689ff0d688d40f9b3dcb11c9b951",
+      "mode": "100644"
+    },
+    {
+      "path": "resultados/preregistro/pendulo_amplitud/20261124T192732031946Z.json",
+      "bytes": 935,
+      "git_blob_sha1": "7fff97e0ea2eb16f184a7cf8cfb6cffc06cc7b26",
+      "mode": "100644"
+    },
+    {
+      "path": "resultados/preregistro/pendulo_polinomio_alto/20261124T192732879391Z.json",
+      "bytes": 2751,
+      "git_blob_sha1": "e3c6e8a59ef9ee43c77d89de1fe4fc5a40af984b",
+      "mode": "100644"
+    }
+  ],
+  "allowed_additions": [
+    "docs/OSL_MATH_RC1_MANIFEST.json",
+    "herramientas/auditar_osl_math_rc1.py",
+    "pruebas/test_osl_math_rc1.py",
+    ".github/workflows/osl-math-rc1.yml",
+    "docs/OSL_MATH_M066.md"
+  ],
+  "limitations": [
+    "Git blob identities and sizes, not a signed release.",
+    "Local working tree audit does not pin external Python dependencies.",
+    "Native M04, novelty, Nanoda and LLM remain open."
+  ]
+}
