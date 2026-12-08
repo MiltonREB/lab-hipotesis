@@ -221,6 +221,7 @@ def evaluar_hipotesis(
     reproducibilidad["cambios_firma"] = cambios_firma
 
     ctx = ContextoEvaluacion(
+        parametros_baseline=dict(parametros_baseline),
         hipotesis=hipotesis,
         dataset=dataset,
         baseline=baseline,

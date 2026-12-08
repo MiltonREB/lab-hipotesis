@@ -95,6 +95,7 @@ class ContextoEvaluacion:
     control_nulo: Mapping[str, object] = field(default_factory=dict)
     reproducibilidad: Mapping[str, object] = field(default_factory=dict)
     advertencias: list[str] = field(default_factory=list)
+    parametros_baseline: dict[str, float] | None = None
 
     # -- derivados usados por varias pruebas ---------------------------
 

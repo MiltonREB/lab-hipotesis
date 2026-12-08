@@ -475,23 +475,46 @@ def _o04_holdout(
             evidencia={"dataset_validacion": externo, "en_manifiesto": False},
         )
     try:
+        from .contrato import verificar_salida
         h = contexto.hipotesis
         observado_nombre = h.observable_objetivo
         externo_ds = manifiesto.cargar(externo)
         externo_ds.exigir_integridad()
+        if not externo_ds.es_validacion_externa or externo_ds.calibracion or externo_ds.reservado:
+            raise ValueError("El dataset debe estar reservado exclusivamente para validación externa")
+        if externo_ds.id == contexto.dataset.id or externo_ds.sha256_actual == contexto.dataset.sha256_actual:
+            raise ValueError("El holdout reutiliza el dataset de ajuste")
+        for k in (*h.requiere, observado_nombre):
+            if not contexto.dataset.unidades.get(k) or externo_ds.unidades.get(k) != contexto.dataset.unidades[k]:
+                raise ValueError("Unidades incompatibles o ausentes: " + k)
         variables = externo_ds.variables_de(None, h.requiere)
         y = externo_ds.observado(observado_nombre)
-        ph = np.asarray(
-            h.predecir(variables, contexto.parametros_ajustados)[observado_nombre],
-            dtype=float,
-        )
-        phb = np.asarray(
-            h.baseline.predecir(variables, h.baseline.valores_iniciales())[observado_nombre],
-            dtype=float,
-        )
-        eh = metricas.aplicar(h.metrica, ph, y)
-        eb = metricas.aplicar(h.metrica, phb, y)
-        mejora = metricas.mejora_relativa(eb, eh)
+        if y.size < 3 or not np.all(np.isfinite(y)) or any(not np.all(np.isfinite(v)) for v in variables.values()):
+            raise ValueError("Datos externos insuficientes o no finitos")
+        if h.dominio is None or any(v > 0 for v in h.dominio.contiene(variables).values()):
+            raise ValueError("Holdout fuera del dominio declarado")
+        params_base = contexto.parametros_baseline
+        if params_base is None:
+            raise ValueError("No constan los parámetros del baseline usados en calibración")
+        def pred(modelo, params):
+            initial = modelo.valores_iniciales()
+            if set(params) != set(initial) or not all(np.isfinite(float(v)) for v in params.values()):
+                raise ValueError("Parámetros calibrados inválidos")
+            if any(float(params[p.nombre]) != p.valor for p in modelo.parametros() if p.congelado):
+                raise ValueError("Parámetro congelado alterado")
+            salida = modelo.predecir({k: np.array(v, copy=True) for k, v in variables.items()}, dict(params))
+            errores = verificar_salida(salida, (observado_nombre,), y.size)
+            if errores: raise ValueError("; ".join(errores))
+            return np.asarray(salida[observado_nombre], dtype=float)
+        ph = pred(h, contexto.parametros_ajustados)
+        phb = pred(contexto.baseline, params_base)
+        sigma = externo_ds.sigma(observado_nombre) if h.metrica == "chi2_reducido" else None
+        eh = float(metricas.aplicar(h.metrica, ph, y, sigma))
+        eb = float(metricas.aplicar(h.metrica, phb, y, sigma))
+        if not np.isfinite(eh) or eh < 0 or not np.isfinite(eb) or eb < 0:
+            raise ValueError("Error externo no finito o negativo")
+        mejora = metricas.mejora_relativa(eb, eh) if eb > 0 else None
+        detalle_mejora = f"{mejora:+.4f}" if mejora is not None else "indefinida (baseline exacto)"
         return ResultadoVerificacion(
             codigo="O04",
             titulo=definiciones()["O04"].titulo,
@@ -499,7 +522,7 @@ def _o04_holdout(
             motivo=f"Dataset de validación independiente: '{externo}'.",
             detalle=(
                 f"En el holdout externo ({externo_ds.filas} filas) la mejora es "
-                f"{mejora:+.4f} (error {eh:.6g} frente a {eb:.6g})."
+                f"{detalle_mejora} (error {eh:.6g} frente a {eb:.6g})."
             ),
             evidencia={
                 "dataset_validacion": externo,
@@ -507,7 +530,10 @@ def _o04_holdout(
                 "error_hipotesis": eh,
                 "error_baseline": eb,
                 "mejora": mejora,
-                "supera_baseline": bool(mejora > 0),
+                "supera_baseline": bool(mejora is not None and mejora > 0),
+                "parametros_baseline_calibrados": dict(params_base),
+                "sha256_externo": externo_ds.sha256_actual,
+                "independencia": "DECLARADA_NO_CERTIFICADA",
             },
         )
     except Exception as exc:
