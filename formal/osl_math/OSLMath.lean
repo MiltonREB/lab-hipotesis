@@ -206,3 +206,115 @@ end OSLMath
 #print axioms OSLMath.least_threshold
 #print axioms OSLMath.minimaxHeight_spec
 #print axioms OSLMath.p04_constructed_height
+
+namespace OSLMath
+variable {V : Type}
+
+/-- An explicit finite undirected walk, indexed by its exact peak energy.
+    Walks may repeat vertices. The recursive cons adds one adjacent vertex. -/
+inductive WalkPeak (E : V → Int) (adj : V → V → Prop) : V → V → Int → Prop where
+  | nil (x : V) : WalkPeak E adj x x (E x)
+  | cons {x y z : V} {k : Int} : (adj x y ∨ adj y x) →
+      WalkPeak E adj y z k → WalkPeak E adj x z (max (E x) k)
+
+theorem walk_peak_endpoints {E : V → Int} {adj : V → V → Prop}
+    {x y : V} {k : Int} (p : WalkPeak E adj x y k) :
+    E x ≤ k ∧ E y ≤ k := by
+  induction p with
+  | nil x => exact ⟨Int.le_refl _, Int.le_refl _⟩
+  | cons _ _ ih =>
+    constructor <;> omega
+
+theorem walk_peak_join {E : V → Int} {adj : V → V → Prop}
+    {x y : V} {k : Int} (p : WalkPeak E adj x y k) :
+    ∀ {z : V} {l : Int}, WalkPeak E adj y z l →
+      WalkPeak E adj x z (max k l) := by
+  induction p with
+  | nil x =>
+    intro z l q
+    have he := (walk_peak_endpoints q).1
+    have hm : max (E x) l = l := by omega
+    rw [hm]
+    exact q
+  | @cons x y w k ha p ih =>
+    intro z l q
+    have r := WalkPeak.cons ha (ih q)
+    have he : max (E x) (max k l) = max (max (E x) k) l := by omega
+    rw [he] at r
+    exact r
+
+theorem walk_peak_reverse {E : V → Int} {adj : V → V → Prop}
+    {x y : V} {k : Int} (p : WalkPeak E adj x y k) :
+    WalkPeak E adj y x k := by
+  induction p with
+  | nil x => exact WalkPeak.nil x
+  | @cons x y z k ha p ih =>
+    have hr : adj y x ∨ adj x y := ha.symm
+    have edge := WalkPeak.cons hr (WalkPeak.nil (E := E) (adj := adj) x)
+    have r := walk_peak_join ih edge
+    have hy := (walk_peak_endpoints p).1
+    have he : max k (max (E y) (E x)) = max (E x) k := by omega
+    rw [he] at r
+    exact r
+
+theorem walk_peak_bounded {E : V → Int} {adj : V → V → Prop}
+    {x y : V} {k : Int} (p : WalkPeak E adj x y k) :
+    Bounded E adj k x y := by
+  induction p with
+  | nil x => exact Bounded.refl (Int.le_refl _)
+  | @cons x y z k ha p ih =>
+    have hy := (walk_peak_endpoints p).1
+    have hx' : E x ≤ max (E x) k := by omega
+    have hy' : E y ≤ max (E x) k := by omega
+    have hk : k ≤ max (E x) k := by omega
+    have edge : Bounded E adj (max (E x) k) x y := by
+      cases ha with
+      | inl h => exact Bounded.edge h hx' hy'
+      | inr h => exact Bounded.rev (Bounded.edge h hy' hx')
+    exact Bounded.join edge (bounded_mono hk ih)
+
+theorem bounded_walk_peak {E : V → Int} {adj : V → V → Prop}
+    {h : Int} {x y : V} (p : Bounded E adj h x y) :
+    ∃ k : Int, k ≤ h ∧ WalkPeak E adj x y k := by
+  induction p with
+  | @refl x hx => exact ⟨E x, hx, WalkPeak.nil x⟩
+  | @edge x y ha hx hy =>
+    refine ⟨max (E x) (E y), ?_, WalkPeak.cons (Or.inl ha) (WalkPeak.nil y)⟩
+    omega
+  | join _ _ ih1 ih2 =>
+    obtain ⟨k, hk, pk⟩ := ih1
+    obtain ⟨l, hl, pl⟩ := ih2
+    exact ⟨max k l, by omega, walk_peak_join pk pl⟩
+  | rev _ ih =>
+    obtain ⟨k, hk, pk⟩ := ih
+    exact ⟨k, hk, walk_peak_reverse pk⟩
+
+theorem bounded_iff_finite_walk {E : V → Int} {adj : V → V → Prop}
+    {h : Int} {x y : V} :
+    Bounded E adj h x y ↔ ∃ k : Int, k ≤ h ∧ WalkPeak E adj x y k := by
+  constructor
+  · exact bounded_walk_peak
+  · intro p
+    obtain ⟨k, hk, pk⟩ := p
+    exact bounded_mono hk (walk_peak_bounded pk)
+
+/-- The minimax height is attained by a finite walk and is a lower bound
+    for the peak of every finite walk between the same endpoints. -/
+theorem minimaxHeight_attained_walk (E : V → Int) (adj : V → V → Prop)
+    (conn : ∀ x y : V, ∃ h : Int, Bounded E adj h x y) (x y : V) :
+    WalkPeak E adj x y (minimaxHeight E adj conn x y) ∧
+      ∀ k : Int, WalkPeak E adj x y k → minimaxHeight E adj conn x y ≤ k := by
+  have lower : ∀ k : Int, WalkPeak E adj x y k → minimaxHeight E adj conn x y ≤ k := by
+    intro k p
+    exact (minimaxHeight_spec E adj conn x y k).2 (walk_peak_bounded p)
+  have p := (minimaxHeight_spec E adj conn x y (minimaxHeight E adj conn x y)).1 (Int.le_refl _)
+  obtain ⟨k, hk, pk⟩ := bounded_walk_peak p
+  have hl := lower k pk
+  have he : k = minimaxHeight E adj conn x y := by omega
+  rw [he] at pk
+  exact ⟨pk, lower⟩
+
+end OSLMath
+
+#print axioms OSLMath.bounded_iff_finite_walk
+#print axioms OSLMath.minimaxHeight_attained_walk
