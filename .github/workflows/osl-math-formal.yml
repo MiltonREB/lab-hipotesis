@@ -1,0 +1,58 @@
+name: osl-math-formal
+on:
+  push:
+    branches: [investigacion/osl-math]
+    paths:
+      - "formal/osl_math/**"
+      - ".github/workflows/osl-math-formal.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: formal/osl_math
+          build: true
+          use-mathlib-cache: false
+      - name: Replay and check actual axioms
+        working-directory: formal/osl_math
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | tee lean-version.txt
+          lake env lean OSLMath.lean 2>&1 | tee replay.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log=Path("replay.log").read_text()
+          assert not re.search(r"\bsorryAx\b|\bdeclaration uses 'sorry'\b", log), log
+          allowed={"propext","Quot.sound","Classical.choice"}
+          for target in ("p04_equivalence","p04_height_bridge"):
+              pattern=r"'OSLMath\."+target+r"' depends on axioms: \[([^\]]*)\]"
+              m=re.search(pattern,log,re.S)
+              if m:
+                  axioms={s.strip() for s in m.group(1).split(",") if s.strip()}
+                  assert axioms <= allowed, (target,axioms)
+              else:
+                  assert f"'OSLMath.{target}' does not depend on any axioms" in log, log
+          print("P04_KERNEL_AND_AXIOMS_PASS")
+          PY
+          sha256sum OSLMath.lean lean-toolchain lakefile.toml lean-version.txt replay.log > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: osl-math-p04-evidence
+          path: |
+            formal/osl_math/OSLMath.lean
+            formal/osl_math/lean-toolchain
+            formal/osl_math/lakefile.toml
+            formal/osl_math/lean-version.txt
+            formal/osl_math/replay.log
+            formal/osl_math/SHA256SUMS
+          if-no-files-found: warn
+          retention-days: 90
