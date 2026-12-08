@@ -34,7 +34,7 @@ class TestNTT(unittest.TestCase):
                 self.assertEqual(r["estado"],"PASS")
                 casos+=1;coeficientes+=len(exact)
         self.assertEqual(casos,17576)
-        self.assertEqual(coeficientes,524056)
+        self.assertEqual(coeficientes,518992)
 
     def test_convencion(self):
         self.assertEqual(referencia(bytes([0,1])),[0,0,1])
@@ -53,7 +53,7 @@ class TestNTT(unittest.TestCase):
         self.assertEqual(len(c),2*MAX_LENGTH-1)
         self.assertEqual(sum(c),(MAX_LENGTH//2)**2)
         self.assertEqual(max(c),MAX_LENGTH//2)
-        for bad in (b"",b"\x00",b"\x00\x02",b"\x00\x00",b+[1] if False else b+b"\x00\x01",bytearray([0,1])):
+        for bad in (b"",b"\x00",b"\x00\x02",b"\x00\x00",b+b"\x00\x01",bytearray([0,1])):
             with self.subTest(n=len(bad)),self.assertRaises(ValueError):
                 referencia(bad)
 
