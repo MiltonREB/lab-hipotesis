@@ -4,6 +4,7 @@ import json
 import re
 import sqlite3
 from contextlib import closing
+from pathlib import Path
 from . import biblioteca_matematica as m02
 from . import adaptador_erdos as erdos
 from . import adaptador_packing as packing
@@ -167,7 +168,8 @@ def registrar(path,record_id,kind,evidence,source,links=None):
 def auditar(path,expected_head=None):
     if expected_head is not None and (type(expected_head) is not str or not SHA.fullmatch(expected_head)):
         raise ValueError("invalid external head")
-    with closing(_connect(path)) as c:
+    with closing(sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro",uri=True,timeout=10)) as c:
+        c.execute("BEGIN")
         return _audit(c,expected_head)
 
 
