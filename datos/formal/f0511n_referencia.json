@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "PRDU-NTT-F0511N",
+  "tipo": "EVIDENCIA_FORMAL_HISTORICA_DOCUMENTADA",
+  "fuente": {
+    "repository": "MiltonREB/https-github.com-MiltonREB-prdu-ntt-verifier",
+    "commit": "8f06e7224ea25d1fe7ec2ed06e11dbfe42960e4c",
+    "path": "formal_audit/f0511n/JOINT_REPLAY_308.md",
+    "git_blob_sha1": "5cd319172f13d9a044b5145fbd809bd9e3d36f63"
+  },
+  "replay_declarado": {
+    "fecha": "2026-12-06",
+    "checker": "Nanoda",
+    "version": "0.4.32",
+    "checker_source_commit": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929",
+    "lean_version": "4.34.1",
+    "objetivos": 308,
+    "declaraciones": 9879,
+    "exit_code": 0,
+    "wall_seconds": 5.42,
+    "max_rss_kib": 54652,
+    "axiomas_permitidos": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "unpermitted_axiom_hard_error": true
+  },
+  "referencias_declaradas": {
+    "export": {
+      "sha256": "ddcf51f95513be90043e5e5d2ff475a0aab23ca5d0ff34160bb0331de5f1d7f0",
+      "bytes": 42439149
+    },
+    "config": {
+      "sha256": "9280c1fe5316b6a065a92028a463f7a09b15ce96d21d1b79cf2b73850aeb9aaa",
+      "bytes": null
+    },
+    "checker": {
+      "sha256": "c215454a0751ce9320fd97becf06ccc4c69cccd634fc970aadd55dc446c22bcb",
+      "bytes": null
+    },
+    "log": {
+      "sha256": "b9600975265e0b37021ccc5bef118b86affab7afd264938270b9f7af3fbfc3a4",
+      "bytes": null
+    },
+    "inventory": null
+  },
+  "estado_osl": {
+    "documento_inspeccionado": true,
+    "bytes_artefactos_comprobados": 0,
+    "replay_independiente": "NO_EJECUTADO",
+    "vinculo_enunciados": "NO_VERIFICADO",
+    "demostracion_formal": "NO_VERIFICADA_POR_OSL",
+    "novedad": "NO_EVALUADA"
+  },
+  "limites_historicos": {
+    "baseline_cuatro_puertas": 289,
+    "objetivos_inventario": 308,
+    "obligaciones_parciales": [
+      "A09",
+      "A10",
+      "A11",
+      "A12"
+    ],
+    "pendientes": [
+      "R31",
+      "R32",
+      "R33",
+      "C10"
+    ],
+    "nota": "El inventario incluye definiciones y teoremas; no equivale a 308 teoremas independientes ni al cierre de la implementacion nativa."
+  }
+}
