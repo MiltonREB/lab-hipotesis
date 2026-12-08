@@ -137,9 +137,10 @@ theorem least_nat (P : Nat → Prop) (hex : ∃ k : Nat, P k) :
       · obtain ⟨k, hk, hp⟩ := hn
         refine ⟨k, hp, ?_⟩
         intro j hj
-        by_contra hbad
-        have hjn : j ≤ n := by omega
-        exact hs ⟨j, hjn, hj⟩
+        by_cases hjk : k ≤ j
+        · exact hjk
+        · have hjn : j ≤ n := by omega
+          exact False.elim (hs ⟨j, hjn, hj⟩)
   obtain ⟨n, hn⟩ := hex
   exact aux n ⟨n, Nat.le_refl n, hn⟩
 
@@ -155,6 +156,8 @@ theorem least_threshold {E : V → Int} {adj : V → V → Prop} {x y : V}
     have hl := (bounded_endpoints p).1
     refine ⟨(h-E x).toNat, ?_⟩
     change Bounded E adj (E x + Int.ofNat (h-E x).toNat) x y
+    have hnonneg : 0 ≤ h - E x := by omega
+    have hcast : Int.ofNat (h-E x).toNat = h-E x := Int.toNat_of_nonneg hnonneg
     have he : E x + Int.ofNat (h-E x).toNat = h := by omega
     rw [he]
     exact p
@@ -162,12 +165,15 @@ theorem least_threshold {E : V → Int} {adj : V → V → Prop} {x y : V}
   refine ⟨E x + Int.ofNat n, pn, ?_⟩
   intro k pk
   have hl := (bounded_endpoints pk).1
+  have hnonneg : 0 ≤ k - E x := by omega
+  have hcast : Int.ofNat (k-E x).toNat = k-E x := Int.toNat_of_nonneg hnonneg
   have he : E x + Int.ofNat (k-E x).toNat = k := by omega
   have pq : P (k-E x).toNat := by
     change Bounded E adj (E x + Int.ofNat (k-E x).toNat) x y
     rw [he]
     exact pk
   have hn := hleast (k-E x).toNat pq
+  have hncast : Int.ofNat n ≤ Int.ofNat (k-E x).toNat := Int.ofNat_le.mpr hn
   omega
 
 /-- Least reachable energy threshold on a connected graph.
