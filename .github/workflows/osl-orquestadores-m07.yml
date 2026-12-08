@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install numpy==2.2.6 scipy==1.15.3 -e .
-      - run: python -m unittest pruebas.test_orquestacion_m07 -v
+      - run: python -m unittest pruebas.test_orquestacion_m07 pruebas.test_orquestador_manifiesto -v
   filip:
     runs-on: ubuntu-latest
     steps:
