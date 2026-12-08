@@ -102,3 +102,101 @@ end OSLMath
 
 #print axioms OSLMath.p04_equivalence
 #print axioms OSLMath.p04_height_bridge
+
+namespace OSLMath
+variable {V : Type}
+
+/-- Any bounded path constrains both endpoints. -/
+theorem bounded_endpoints {E : V → Int} {adj : V → V → Prop}
+    {h : Int} {x y : V} (p : Bounded E adj h x y) :
+    E x ≤ h ∧ E y ≤ h := by
+  induction p with
+  | refl hx => exact ⟨hx, hx⟩
+  | edge _ hx hy => exact ⟨hx, hy⟩
+  | join _ _ ih1 ih2 => exact ⟨ih1.1, ih2.2⟩
+  | rev _ ih => exact ⟨ih.2, ih.1⟩
+
+/-- Elementary least-witness principle on natural numbers. -/
+theorem least_nat (P : Nat → Prop) (hex : ∃ k : Nat, P k) :
+    ∃ k : Nat, P k ∧ ∀ j : Nat, P j → k ≤ j := by
+  classical
+  have aux : ∀ n : Nat, (∃ k : Nat, k ≤ n ∧ P k) →
+      ∃ k : Nat, P k ∧ ∀ j : Nat, P j → k ≤ j := by
+    intro n
+    induction n with
+    | zero =>
+      intro hn
+      obtain ⟨k, hk, hp⟩ := hn
+      refine ⟨k, hp, ?_⟩
+      intro j _
+      omega
+    | succ n ih =>
+      intro hn
+      by_cases hs : ∃ k : Nat, k ≤ n ∧ P k
+      · exact ih hs
+      · obtain ⟨k, hk, hp⟩ := hn
+        refine ⟨k, hp, ?_⟩
+        intro j hj
+        by_contra hbad
+        have hjn : j ≤ n := by omega
+        exact hs ⟨j, hjn, hj⟩
+  obtain ⟨n, hn⟩ := hex
+  exact aux n ⟨n, Nat.le_refl n, hn⟩
+
+/-- Every reachable pair has a least integer threshold; no finite graph
+    enumeration is needed because the endpoint gives a lower bound. -/
+theorem least_threshold {E : V → Int} {adj : V → V → Prop} {x y : V}
+    (hex : ∃ h : Int, Bounded E adj h x y) :
+    ∃ h : Int, Bounded E adj h x y ∧
+      ∀ k : Int, Bounded E adj k x y → h ≤ k := by
+  let P : Nat → Prop := fun n => Bounded E adj (E x + Int.ofNat n) x y
+  have hp : ∃ n : Nat, P n := by
+    obtain ⟨h, p⟩ := hex
+    have hl := (bounded_endpoints p).1
+    refine ⟨(h-E x).toNat, ?_⟩
+    change Bounded E adj (E x + Int.ofNat (h-E x).toNat) x y
+    have he : E x + Int.ofNat (h-E x).toNat = h := by omega
+    rw [he]
+    exact p
+  obtain ⟨n, pn, hleast⟩ := least_nat P hp
+  refine ⟨E x + Int.ofNat n, pn, ?_⟩
+  intro k pk
+  have hl := (bounded_endpoints pk).1
+  have he : E x + Int.ofNat (k-E x).toNat = k := by omega
+  have pq : P (k-E x).toNat := by
+    change Bounded E adj (E x + Int.ofNat (k-E x).toNat) x y
+    rw [he]
+    exact pk
+  have hn := hleast (k-E x).toNat pq
+  omega
+
+/-- Least reachable energy threshold on a connected graph.
+    Classical choice selects the unique least threshold; not an executable
+    optimization algorithm. -/
+noncomputable def minimaxHeight (E : V → Int) (adj : V → V → Prop)
+    (conn : ∀ x y : V, ∃ h : Int, Bounded E adj h x y) (x y : V) : Int :=
+  Classical.choose (least_threshold (conn x y))
+
+theorem minimaxHeight_spec (E : V → Int) (adj : V → V → Prop)
+    (conn : ∀ x y : V, ∃ h : Int, Bounded E adj h x y)
+    (x y : V) (h : Int) :
+    minimaxHeight E adj conn x y ≤ h ↔ Bounded E adj h x y := by
+  have hs := Classical.choose_spec (least_threshold (conn x y))
+  change Classical.choose (least_threshold (conn x y)) ≤ h ↔ Bounded E adj h x y
+  exact ⟨fun hk => bounded_mono hk hs.1, fun p => hs.2 h p⟩
+
+theorem p04_constructed_height (E : V → Int) (adj : V → V → Prop)
+    (conn : ∀ x y : V, ∃ h : Int, Bounded E adj h x y)
+    (e : Int) (m : V) (hem : E m = e) (hmin : ∀ x : V, e ≤ E x) :
+    (((∀ a b : V, E a = e → E b = e → minimaxHeight E adj conn a b ≤ e+1) ∧
+      (∀ x : V, ∃ a : V, E a = e ∧ minimaxHeight E adj conn x a ≤ E x+1)) ↔
+      (∀ x y : V, minimaxHeight E adj conn x y ≤ max (E x) (E y)+1)) ∧
+    ((∀ x y : V, minimaxHeight E adj conn x y ≤ max (E x) (E y)+1) ↔ C E adj e) :=
+  p04_height_bridge E adj (minimaxHeight E adj conn) e m hem hmin
+    (minimaxHeight_spec E adj conn)
+
+end OSLMath
+
+#print axioms OSLMath.least_threshold
+#print axioms OSLMath.minimaxHeight_spec
+#print axioms OSLMath.p04_constructed_height
