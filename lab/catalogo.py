@@ -275,43 +275,56 @@ def _o01_baseline_alternativo(contexto) -> ResultadoVerificacion:
             "La hipótesis no declara baselines alternativos; sólo hay un modelo "
             "de referencia contra el que contrastar.",
         )
+    from .contrato import verificar_salida
     resultados = []
+    observable = contexto.hipotesis.observable_objetivo
+    metrica = contexto.hipotesis.metrica
+    sigma = contexto.dataset.sigma(observable) if metrica == "chi2_reducido" else None
     for baseline in alternativos:
         try:
-            pred = baseline.predecir(
-                contexto.variables_reservado, baseline.valores_iniciales()
-            )
-            p = np.asarray(pred[contexto.hipotesis.observable_objetivo], dtype=float)
-            eb = metricas.aplicar(
-                contexto.hipotesis.metrica, p, contexto.observado_reservado
-            )
+            iniciales = baseline.valores_iniciales()
+            # The same calibration observations used by the main baseline.
+            # Copies avoid accidental mutations of the shared context.
+            cal = {k: np.array(v, copy=True) for k, v in contexto.variables_calibracion.items()}
+            y_cal = np.array(contexto.observado_calibracion, copy=True)
+            params = dict(baseline.ajustar(cal, y_cal, dict(iniciales)))
+            if set(params) != set(iniciales):
+                raise ValueError("El ajuste cambió el inventario de parámetros")
+            params = {k: float(v) for k, v in params.items()}
+            if not all(np.isfinite(v) for v in params.values()):
+                raise ValueError("Parámetro no finito")
+            if any(params[p.nombre] != p.valor for p in baseline.parametros() if p.congelado):
+                raise ValueError("El ajuste alteró un parámetro congelado")
+            reservado = {k: np.array(v, copy=True) for k, v in contexto.variables_reservado.items()}
+            pred = baseline.predecir(reservado, dict(params))
+            errores = verificar_salida(pred, (observable,), contexto.observado_reservado.size)
+            if errores:
+                raise ValueError("; ".join(errores))
+            p = np.asarray(pred[observable], dtype=float)
+            eb = float(metricas.aplicar(metrica, p, contexto.observado_reservado, sigma))
             eh = float(contexto.errores_reservado["hipotesis"])
-            resultados.append(
-                {
-                    "baseline": baseline.id,
-                    "error": eb,
-                    "mejora": metricas.mejora_relativa(eb, eh),
-                }
-            )
+            if not np.isfinite(eh) or eh < 0 or not np.isfinite(eb) or eb < 0:
+                raise ValueError("Error no finito o negativo")
+            mejora = metricas.mejora_relativa(eb, eh) if eb > 0 else None
+            resultados.append({
+                "baseline": baseline.id, "error": eb, "mejora": mejora,
+                "parametros_calibrados": params, "filas_calibracion": int(y_cal.size),
+                "filas_reservadas": int(contexto.observado_reservado.size),
+                "superado": bool(mejora is not None and mejora > 0),
+            })
         except Exception as exc:
             resultados.append({"baseline": baseline.id,
-                               "error": f"{type(exc).__name__}: {exc}"})
+                               "error": f"{type(exc).__name__}: {exc}", "superado": False})
     validos = [r for r in resultados if isinstance(r.get("error"), float)]
-    gana = all(r["mejora"] > 0 for r in validos) if validos else False
-    if not validos:
-        detalle = "Ningún baseline alternativo produjo una comparación válida."
-    else:
-        partes = [f"{r['baseline']} {r['mejora']:+.3f}" for r in validos]
-        detalle = "Mejora frente a cada baseline alternativo: " + ", ".join(partes) + "."
-        pierde = [r["baseline"] for r in validos if r["mejora"] <= 0]
-        if pierde:
-            detalle += (
-                " No supera a " + ", ".join(pierde) + ": frente a ese modelo la "
-                "hipótesis no aporta nada, y la ventaja observada puede venir del "
-                "ajuste o de lo incompleto del baseline principal."
-            )
-        else:
-            detalle += " Supera a todos los modelos de referencia declarados."
+    gana = bool(resultados) and all(r["superado"] for r in resultados)
+    partes = [f"{r['baseline']} {r['mejora']:+.3f}" if r["mejora"] is not None
+              else f"{r['baseline']} error cero, mejora relativa indefinida" for r in validos]
+    invalidos = [r["baseline"] for r in resultados if not isinstance(r.get("error"), float)]
+    detalle = "Mejora frente a baselines calibrados: " + (", ".join(partes) or "sin comparaciones válidas") + "."
+    if invalidos:
+        detalle += " Comparación inválida: " + ", ".join(invalidos) + "."
+    detalle += (" Supera a todos los modelos de referencia declarados." if gana
+                else " No se acredita superioridad frente a todos los modelos alternativos.")
     return ResultadoVerificacion(
         codigo="O01",
         titulo=definiciones()["O01"].titulo,
