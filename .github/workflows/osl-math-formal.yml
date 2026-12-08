@@ -33,7 +33,7 @@ jobs:
           log=Path("replay.log").read_text()
           assert not re.search(r"\bsorryAx\b|\bdeclaration uses 'sorry'\b", log), log
           allowed={"propext","Quot.sound","Classical.choice"}
-          for target in ("p04_equivalence","p04_height_bridge","least_threshold","minimaxHeight_spec","p04_constructed_height"):
+          for target in ("p04_equivalence","p04_height_bridge","least_threshold","minimaxHeight_spec","p04_constructed_height","bounded_iff_finite_walk","minimaxHeight_attained_walk"):
               pattern=r"'OSLMath\."+target+r"' depends on axioms: \[([^\]]*)\]"
               m=re.search(pattern,log,re.S)
               if m:
@@ -41,7 +41,7 @@ jobs:
                   assert axioms <= allowed, (target,axioms)
               else:
                   assert f"'OSLMath.{target}' does not depend on any axioms" in log, log
-          print("P04_CONSTRUCTED_HEIGHT_KERNEL_AND_AXIOMS_PASS")
+          print("P04_FINITE_WALK_KERNEL_AND_AXIOMS_PASS")
           PY
           sha256sum OSLMath.lean lean-toolchain lakefile.toml lake-manifest.json lean-version.txt replay.log > SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
