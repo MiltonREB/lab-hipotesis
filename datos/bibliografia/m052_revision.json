@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "fecha": "2026-12-08",
+  "scope": "REVISION_PRELIMINAR_NO_EXHAUSTIVA",
+  "queries": [
+    "Erdos minimum overlap problem balanced partition 34 68 14 minimum overlap exact values",
+    "Erdos minimum overlap problem local search swaps balanced binary sequence local minima",
+    "combinatorial reconfiguration token jumping induced subgraph Johnson graph shortest path detour",
+    "energy landscape communication height sublevel sets connected components minimax path flooding graph",
+    "minimum overlap problem M(34) 14 13 Erdős finite sequence OEIS"
+  ],
+  "sources": {
+    "WHITE2023": {
+      "title": "A new bound for Erdős’ minimum overlap problem",
+      "url": "https://doi.org/10.4064/aa220728-7-6",
+      "type": "ARTICULO_REVISADO",
+      "locator": "Abstract, Acta Arithmetica 208, 235–255",
+      "note": "Define M(n) and establishes asymptotic lower bound >0.379005; does not certify M(34) here."
+    },
+    "NISHIMURA2018": {
+      "title": "Introduction to Reconfiguration",
+      "url": "https://doi.org/10.3390/a11040052",
+      "type": "ARTICULO_REVISADO",
+      "locator": "Sections 2.1–2.2",
+      "note": "Token jumping and shortest transformation; no exact N30 instance identified."
+    },
+    "ZHOUWONG2009": {
+      "title": "Reconstructing the energy landscape of a distribution from Monte Carlo samples",
+      "url": "https://arxiv.org/abs/0901.3999",
+      "type": "PREPRINT_CONSULTADO",
+      "locator": "Abstract",
+      "note": "Hierarchy of connected components of energy sublevel sets; related framework, not exact equivalence."
+    },
+    "BOTNET": {
+      "title": "Erdos minimum overlap problem",
+      "url": "https://botnet.com/topics/5abf2b4e-8021-40d2-b875-0bc879ba78ee",
+      "type": "FORO_NO_REVISADO",
+      "locator": "One witness A for each exact N, entry N=14",
+      "note": "Only explicit witness used; claimed optimality not adopted."
+    }
+  },
+  "reviews": {
+    "F40-N68": {
+      "sources": [
+        "WHITE2023"
+      ],
+      "relation": "MARCO_CONOCIDO_COTA_FINITA_NO_RESUELTA",
+      "note": "N=68 positions means n=34 per set. No exact priority or record established."
+    },
+    "F40-CD01": {
+      "sources": [
+        "WHITE2023",
+        "NISHIMURA2018",
+        "BOTNET"
+      ],
+      "relation": "MARCO_CONOCIDO_TESTIGO_EXTERNO_COMPLEMENTARIO",
+      "note": "Alternative energy 6 witness supports strict local but nonglobal minimum at energy 7."
+    },
+    "F40-CD05": {
+      "sources": [
+        "NISHIMURA2018"
+      ],
+      "relation": "MARCO_CONOCIDO_INSTANCIA_ESPECIFICA_NO_LOCALIZADA",
+      "note": "Token jumping and shortest reconfiguration are established. No novelty inferred for this pair."
+    },
+    "F05-EQUIVALENCIA": {
+      "sources": [
+        "ZHOUWONG2009",
+        "NISHIMURA2018"
+      ],
+      "relation": "MARCO_CONOCIDO_EQUIVALENCIA_EXACTA_NO_LOCALIZADA",
+      "note": "Sublevel connectivity and paths are established; review exact equivalence separately."
+    }
+  },
+  "limitations": [
+    "OEIS A393584 and main Erdős problem page could not be opened; finite priority remains pending.",
+    "No exhaustive search or independent formal replay.",
+    "Novelty remains NO_EVALUADA for all claims."
+  ]
+}
