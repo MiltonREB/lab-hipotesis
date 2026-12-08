@@ -13,7 +13,10 @@ class TestRC1(unittest.TestCase):
         # generated reports, including tracked resultados/INFORME_CONSOLIDADO.md.
         # Check the committed source in an isolated fixture. The dedicated
         # acceptance workflow still audits the actual clean working tree.
-        raw=subprocess.check_output(["git","archive","--format=zip","HEAD"],cwd=ROOT)
+        # Historical identity is audited against the approved RC1 commit,
+        # not the successor checkout. Functional replay still uses current code.
+        raw=subprocess.check_output(["git","archive","--format=zip",
+             "03970c2c8128bb5f6a9c17610b8b4fdaff86a877"],cwd=ROOT)
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             with zipfile.ZipFile(io.BytesIO(raw)) as z:
