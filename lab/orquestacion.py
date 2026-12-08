@@ -11,7 +11,7 @@ PROFILE = "osl-engine-request-v1"
 MAX_JSON = 4_000_000
 ROUTES = {
     "ajuste_lineal": ("OSL-STAT", ("numpy-svd", "scipy-gelsy"), "IMPLEMENTADO"),
-    "ajuste_no_lineal": ("OSL-STAT", ("scipy-least-squares",), "PENDIENTE"),
+    "ajuste_no_lineal": ("OSL-STAT", ("scipy-trf", "scipy-dogbox"), "IMPLEMENTADO"),
     "optimizacion_combinatoria": ("OSL-OPT", ("prdu-d-v2", "highs", "cp-sat"), "PENDIENTE"),
     "correlacion_binaria_exacta": ("OSL-NTT", ("prdu-ntt",), "PENDIENTE"),
     "calculo_simbolico": ("OSL-SYM", ("sympy", "mathematica"), "PENDIENTE"),
@@ -84,5 +84,8 @@ def ejecutar(solicitud):
     plan=planificar(s)
     if plan["estado"]!="IMPLEMENTADO":
         return respuesta(s,plan,"PENDIENTE_INTEGRACION",motivo="No se ejecuta un motor no integrado.")
+    if s["operacion"]=="ajuste_no_lineal":
+        from .orquestador_no_lineal import ajustar_no_lineal
+        return ajustar_no_lineal(s,plan)
     from .orquestador_estadistico import ajustar_lineal
     return ajustar_lineal(s,plan)

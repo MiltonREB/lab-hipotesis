@@ -16,7 +16,7 @@ class TestM070(unittest.TestCase):
             self.assertEqual(p["estado"],state)
     def test_no_ejecuta_motores_pendientes(self):
         for op in ROUTES:
-            if op!="ajuste_lineal":
+            if ROUTES[op][2]!="IMPLEMENTADO":
                 r=ejecutar(solicitud(op,{}))
                 self.assertEqual(r["estado"],"PENDIENTE_INTEGRACION")
                 self.assertIsNone(r["resultado"])

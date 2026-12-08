@@ -92,6 +92,14 @@ def preparar(raiz,dataset_id,sha256_manifiesto,modelo,presupuesto):
         deg=modelo["grado"];dom=modelo["dominio"]
         if type(names[0]) is not str or type(deg) is not int or not 0<=deg<=32 or type(dom) is not list or len(dom)!=2 or any(type(v) not in (int,float) or not math.isfinite(v) or abs(v)>1e100 for v in dom) or not dom[0]<dom[1]:
             raise ValueError("invalid degree or domain")
+    elif family=="no_lineal":
+        from .orquestador_no_lineal import validar_modelo
+        if set(modelo)!={"familia","modelo","variable","observable","inicial","dominio"} or type(modelo["variable"]) is not str:
+            raise ValueError("invalid nonlinear model")
+        terms=list(validar_modelo(modelo["modelo"],modelo["inicial"]))
+        names=[modelo["variable"]];dom=modelo["dominio"]
+        if type(dom) is not list or len(dom)!=2 or any(type(v) not in (int,float) or not math.isfinite(v) for v in dom) or not 0<=dom[0]<dom[1]<=1e6:
+            raise ValueError("invalid nonlinear domain")
     else:raise ValueError("unsupported design family")
     obs=modelo["observable"]
     if type(obs) is not str or obs not in observables or any(k not in variables for k in names):
@@ -119,14 +127,21 @@ def preparar(raiz,dataset_id,sha256_manifiesto,modelo,presupuesto):
     if family=="lineal":
         design=np.column_stack((np.ones(len(cal)),x)) if modelo["intercepto"] else x
         terms=(["1"] if modelo["intercepto"] else [])+names
-    else:
+    elif family=="chebyshev":
         lo,hi=dom
         if np.any(x[:,0]<lo) or np.any(x[:,0]>hi):raise ValueError("calibration outside model domain")
         design=np.polynomial.chebyshev.chebvander((2*x[:,0]-(hi+lo))/(hi-lo),deg)
         terms=[f"T{i}" for i in range(deg+1)]
-    request={"perfil":PROFILE,"operacion":"ajuste_lineal",
-             "entrada":{"matriz_calibracion":design.tolist(),"observado_calibracion":y.tolist()},
-             "presupuesto":presupuesto}
+    if family=="no_lineal":
+        if np.any(x[:,0]<dom[0]) or np.any(x[:,0]>dom[1]):raise ValueError("calibration outside model domain")
+        request={"perfil":PROFILE,"operacion":"ajuste_no_lineal",
+            "entrada":{"familia":modelo["modelo"],"x_calibracion":x[:,0].tolist(),
+                       "observado_calibracion":y.tolist(),"inicial":modelo["inicial"]},
+            "presupuesto":presupuesto}
+    else:
+        request={"perfil":PROFILE,"operacion":"ajuste_lineal",
+                 "entrada":{"matriz_calibracion":design.tolist(),"observado_calibracion":y.tolist()},
+                 "presupuesto":presupuesto}
     request,request_hash=normalizar(request)
     plan={"perfil":"osl-dataset-plan-v1","dataset_id":dataset_id,"sha256_manifiesto":sha256_manifiesto,
           "sha256_csv":data_hash,"sha256_particion":_digest({"calibracion":cal,"reservado":res}),
