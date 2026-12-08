@@ -159,3 +159,25 @@ def ejecutar_desde_manifiesto(raiz,dataset_id,sha256_manifiesto,modelo,presupues
     return {"perfil":"osl-dataset-execution-v1","sha256_plan":p["sha256_plan"],"plan":p["plan"],
             "resultado_motor":r,"integridad":"HASHES_VERIFICADOS",
             "preregistro_temporal":"NO_ACREDITADO","veredicto_cientifico":"NO_EMITIDO"}
+
+
+def preparar_diagnostico(raiz,dataset_id,sha256_manifiesto,modelo,presupuesto,*,orden_secuencial_declarado=False):
+    """Separate anchored diagnostic plan; no nonlinear or reserved observations."""
+    if type(orden_secuencial_declarado) is not bool:raise ValueError("invalid order declaration")
+    p=preparar(raiz,dataset_id,sha256_manifiesto,modelo,presupuesto)
+    s=p["solicitud"]
+    if s["operacion"]!="ajuste_lineal":raise ValueError("OLS diagnostics require linear design")
+    s["operacion"]="diagnostico_lineal"
+    s["entrada"]["orden_secuencial_declarado"]=orden_secuencial_declarado
+    s,h=normalizar(s)
+    plan={**p["plan"],"perfil":"osl-diagnostic-plan-v1","sha256_solicitud":h,
+          "orden_secuencial_declarado":orden_secuencial_declarado}
+    return {"plan":plan,"sha256_plan":_digest(plan),"solicitud":s}
+
+def diagnosticar_desde_manifiesto(raiz,dataset_id,sha256_manifiesto,modelo,presupuesto,sha256_plan,*,orden_secuencial_declarado=False):
+    p=preparar_diagnostico(raiz,dataset_id,sha256_manifiesto,modelo,presupuesto,
+                         orden_secuencial_declarado=orden_secuencial_declarado)
+    if p["sha256_plan"]!=_anchor(sha256_plan):raise ValueError("diagnostic plan hash mismatch")
+    return {"perfil":"osl-dataset-execution-v1","sha256_plan":p["sha256_plan"],"plan":p["plan"],
+            "resultado_motor":ejecutar(p["solicitud"]),"integridad":"HASHES_VERIFICADOS",
+            "preregistro_temporal":"NO_ACREDITADO","veredicto_cientifico":"NO_EMITIDO"}
