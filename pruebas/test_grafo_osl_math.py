@@ -1,4 +1,7 @@
 import tempfile
+import json
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 from lab.grafo_osl_math import construir_grafo,html_grafo,digest
@@ -16,7 +19,7 @@ class TestGrafo(unittest.TestCase):
     def test_inventario(self):
         g=construir_grafo(self.db)
         self.assertEqual(g["metricas"]["nodos"],22)
-        self.assertEqual(g["metricas"]["aristas"],20)
+        self.assertEqual(g["metricas"]["aristas"],21)
         self.assertEqual(g["metricas"]["por_tipo"]["OBJETIVO_FORMAL"],7)
         self.assertEqual(g["metricas"]["por_tipo"]["REFERENCIA"],4)
         self.assertEqual(g["metricas"]["dependencias_logicas_demostradas"],0)
@@ -68,6 +71,19 @@ class TestGrafo(unittest.TestCase):
         self.assertIn("Content-Security-Policy",h)
         self.assertIn("AUDITA_OBJETIVO",h)
         self.assertIn("href=\"index.html\"",h)
+
+    def test_cli_integrado(self):
+        dest=Path(self.tmp.name)/"panel"
+        p=subprocess.run([sys.executable,"-m","herramientas.panel_osl_math",
+            "--db",str(self.db),"--output",str(dest),"--grafo"],
+            capture_output=True,text=True,encoding="utf-8",timeout=60)
+        self.assertEqual(p.returncode,0,p.stderr)
+        g=json.loads((dest/"grafo.json").read_text(encoding="utf-8"))
+        panel=json.loads((dest/"panel.json").read_text(encoding="utf-8"))
+        self.assertEqual(g["sha256_panel"],panel["sha256_panel"])
+        self.assertEqual(g["registry_head"],panel["registry_head"])
+        self.assertIn('href="grafo.html"',(dest/"index.html").read_text(encoding="utf-8"))
+        self.assertIn("AUDITA_OBJETIVO",(dest/"grafo.html").read_text(encoding="utf-8"))
 
 
 if __name__=="__main__": unittest.main()
