@@ -1,0 +1,41 @@
+name: osl-math-rc1
+on:
+  push:
+    branches: [investigacion/osl-math]
+    paths:
+      - "docs/OSL_MATH_RC1_MANIFEST.json"
+      - "herramientas/auditar_osl_math_rc1.py"
+      - "pruebas/test_osl_math_rc1.py"
+      - ".github/workflows/osl-math-rc1.yml"
+      - "docs/OSL_MATH_M066.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Obtain exact historical P04 archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/${{ github.repository }}/actions/artifacts/16133836084/zip > "$RUNNER_TEMP/p04.zip"
+          echo "6bb2cf665fd6c7d6c80c3c260563a134e575361cbcf1f93324024bfc49d2f42e  $RUNNER_TEMP/p04.zip" | sha256sum -c -
+      - name: Verify complete source and reproduce outputs with real P04 archive
+        run: |
+          set -euo pipefail
+          python -m herramientas.auditar_osl_math_rc1 --certificado "$RUNNER_TEMP/p04.zip" | tee rc1-audit.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: osl-math-rc1-audit
+          path: rc1-audit.json
+          if-no-files-found: warn
+          retention-days: 90
