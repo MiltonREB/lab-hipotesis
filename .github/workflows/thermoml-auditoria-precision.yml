@@ -1,0 +1,28 @@
+name: thermoml-auditoria-precision
+on:
+  push:
+    branches: [piloto/thermoml-agua-01]
+    paths:
+      - "pilotos/thermoml_agua/auditar_precision.py"
+      - ".github/workflows/thermoml-auditoria-precision.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Download original artifact and verify descriptive diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/${{ github.repository }}/actions/artifacts/16187042448/zip > "$RUNNER_TEMP/agua.zip"
+          python pilotos/thermoml_agua/auditar_precision.py "$RUNNER_TEMP/agua.zip" | tee diagnostico.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: thermoml-diagnostico-precision
+          path: diagnostico.json
+          retention-days: 90
